@@ -53,6 +53,7 @@ var app=document.getElementById('app'),artifact=null,assets=null,busy=false,visi
 var TYPES={video:'Videolar',oyun:'Oyunlar',girisim:'Girişim'};
 function el(t,a,kids){var e=document.createElement(t);for(var k in a||{}){if(k==='text')e.textContent=a[k];else if(k.slice(0,2)==='on')e[k]=a[k];else e.setAttribute(k,a[k])}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
 function safe(u){return /^https:\/\//i.test(u||'')?u:''}
+function owner(){var ben=location.hash==='#ben';try{if(ben)localStorage.setItem('ben','1');return ben||localStorage.getItem('ben')==='1'}catch(e){return ben}}
 function view(){var h=location.hash.slice(1);return TYPES[h]?h:''}
 
 function dialog(cls,kids){var d=el('dialog',{'class':cls},kids);d.onclose=function(){d.remove()};document.body.appendChild(d);d.showModal();return d}
@@ -80,7 +81,7 @@ function render(){
   return el('button',{'class':v===p[0]?'':'ghost',text:p[1],onclick:function(){location.hash=p[0]}})});
  app.replaceChildren(el('div',{'class':'wrap'},[
   el('header',{'class':'hero'},[el('div',{},[el('h1',{text:data.name}),el('p',{'class':'muted',text:data.tagline}),
-    artifact?el('div',{'class':'row',style:'margin-top:18px'},[el('button',{text:'İçerik ekle',onclick:addForm}),el('button',{'class':'ghost',text:'Siteyi düzenle',onclick:siteForm})]):visitor?el('p',{'class':'hello',text:'Selam, kimsin?'}):null]),
+    artifact?el('div',{'class':'row',style:'margin-top:18px'},[el('button',{text:'İçerik ekle',onclick:addForm}),el('button',{'class':'ghost',text:'Siteyi düzenle',onclick:siteForm})]):visitor?el('p',{'class':'hello',text:owner()?'Hoş geldin':'Selam, kimsin?'}):null]),
    collage()]),
   el('nav',{},tabs),
   el('main',{},sections),
