@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Göründüğü Gibi Değil!</title>
+<style>
+:root{--bg:#08080a;--fg:#e8e4dc;--muted:#99948b;--red:#c0242c;--line:#26252a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1c0d10,var(--bg) 60%) no-repeat var(--bg);color:var(--fg);font:17px/1.65 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:0 16px 48px}
+header{min-height:70vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font:700 clamp(2.4rem,10vw,5rem)/1.05 Georgia,serif;margin:0}
+h1 span{color:var(--red);display:inline-block;animation:kay 6s infinite}
+@keyframes kay{0%,92%,100%{transform:none}94%{transform:translate(4px,-2px) skewX(-8deg)}96%{transform:translate(-3px,1px)}}
+@media(prefers-reduced-motion:reduce){h1 span{animation:none}}
+h2{font:700 1.6rem Georgia,serif;margin:48px 0 16px}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+article{border:1px solid var(--line);border-top:3px solid var(--red);padding:18px;background:#0e0e11}
+article h3{margin:0;font-family:Georgia,serif}
+a{color:var(--fg)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Göründüğü Gibi <span>Değil!</span></h1>
+<p>Psikolojik korku ve korku temalı kitaplar, filmler ve oyunlar üzerine incelemeler.</p>
+</header>
+<section>
+<h2>İlk dosya</h2>
+<article><h3>Fran Bow</h3><p>İnceleme hazırlanıyor. Yakında burada.</p></article>
+</section>
+<section>
+<h2>Neler inceleyeceğiz?</h2>
+<div class="grid">
+<article><h3>Oyunlar</h3><p>Rahatsız edici hikâyeler ve saklı ayrıntılar.</p></article>
+<article><h3>Filmler</h3><p>Zihinde iz bırakan sahneler.</p></article>
+<article><h3>Kitaplar</h3><p>Sayfalar arasındaki tekinsizlik.</p></article>
+</div>
+</section>
+<p style="margin-top:48px"><a href="index.html">Ana vitrine dön</a></p>
+</main>
+</body>
+</html>
